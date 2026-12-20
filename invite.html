@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Duo – Invitation</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+</head>
+<body>
+<main data-title-en="Duo – Invitation" data-title-fr="Duo – Invitation" data-title-he="Duo – הזמנה">
+<header>
+  <a class="brand" href="./" data-keep-lang><span>◐</span>Duo</a>
+  <nav class="langs"><button data-set="fr">FR</button><button data-set="en">EN</button><button data-set="he">עב</button></nav>
+</header>
+
+<section data-lang="en">
+<h1>You’re invited to Duo</h1>
+<p>Someone close to you wants you as their Guardian, or wants to be yours. Open the invitation in Duo.</p>
+<div class="card" style="text-align:center">
+  <a class="button open-app" href="#">Open in Duo</a>
+  <p class="muted">Invitation code</p>
+  <p class="code"></p>
+</div>
+<div class="card store">
+  <p><strong>Don’t have Duo yet?</strong> Download it, sign in, then come back to this message and tap the link again. You can also type the code in Duo.</p>
+  <a class="button store-link" href="#">Download on the App Store</a>
+</div>
+</section>
+
+<section data-lang="fr">
+<h1>Tu es invité sur Duo</h1>
+<p>Un proche veut que tu sois son Gardien, ou veut être le tien. Ouvre l’invitation dans Duo.</p>
+<div class="card" style="text-align:center">
+  <a class="button open-app" href="#">Ouvrir dans Duo</a>
+  <p class="muted">Code d’invitation</p>
+  <p class="code"></p>
+</div>
+<div class="card store">
+  <p><strong>Tu n’as pas encore Duo ?</strong> Télécharge-la, connecte-toi, puis reviens sur ce message et touche à nouveau le lien. Tu peux aussi taper le code dans Duo.</p>
+  <a class="button store-link" href="#">Télécharger dans l’App Store</a>
+</div>
+</section>
+
+<section data-lang="he">
+<h1>קיבלת הזמנה ל־Duo</h1>
+<p>מישהו קרוב שלח לך הזמנה לשמירה על זמן המסך. אפשר לפתוח אותה ב־Duo.</p>
+<div class="card" style="text-align:center">
+  <a class="button open-app" href="#">פתיחה ב־Duo</a>
+  <p class="muted">קוד ההזמנה</p>
+  <p class="code" dir="ltr"></p>
+</div>
+<div class="card store">
+  <p><strong>עדיין אין לך Duo?</strong> מורידים, מתחברים, ואז חוזרים להודעה הזו ולוחצים שוב על הקישור. אפשר גם להקליד את הקוד ב־Duo.</p>
+  <a class="button store-link" href="#">הורדה מה־App Store</a>
+</div>
+</section>
+
+<footer>
+  <a href="./" data-keep-lang>◐ Duo</a>
+  <a href="privacy.html" data-keep-lang>Privacy · Confidentialité · פרטיות</a>
+  <a href="terms.html" data-keep-lang>Terms · Conditions · תנאים</a>
+</footer>
+</main>
+<script>
+// The App Store page of Duo. Empty until Duo is published: the download card is then hidden.
+const appStore = "";
+// Same alphabet as the codes made by the server.
+const raw = (new URLSearchParams(location.search).get("c") || location.hash.slice(1) || "").toUpperCase();
+const code = /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$/.test(raw) ? raw : "";
+document.addEventListener("DOMContentLoaded", () => {
+  const app = code ? `duoapp://invite/${code}` : "duoapp://";
+  document.querySelectorAll(".open-app").forEach((a) => (a.href = app));
+  document.querySelectorAll(".code").forEach((p) => (p.textContent = code || "—"));
+  document.querySelectorAll(".store-link").forEach((a) => (a.href = appStore));
+  if (!appStore) document.querySelectorAll(".store").forEach((c) => (c.style.display = "none"));
+  // Try Duo straight away. When it is not installed, the page simply stays.
+  if (code) setTimeout(() => (location.href = app), 300);
+});
+</script>
+</body>
+</html>
