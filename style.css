@@ -27,7 +27,7 @@ body {
 main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
 header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 22px; color: var(--text); text-decoration: none; }
-.brand span { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--calm); color: var(--bg); }
+.brand img { width: 36px; height: 36px; border-radius: 9px; }
 nav.langs { display: flex; gap: 6px; }
 nav.langs button {
   border: 1px solid var(--line); background: var(--card); color: var(--muted);
